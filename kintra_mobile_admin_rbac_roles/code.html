@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile RBAC &amp; 59 Roles — Kintra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004337',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C4D',
+        'light-on-primary-container': '#8ED2BF',
+        'light-secondary': '#9E4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF8843',
+        'light-on-secondary-container': '#692B00',
+        'light-tertiary': '#602B1F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7C4134',
+        'light-on-tertiary-container': '#FFB2A1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DBE5E0',
+        'light-on-surface-variant': '#3F4945',
+        'light-outline': '#6F7975',
+        'light-outline-variant': '#BFC9C4',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#8FD4C1',
+        'dark-primary': '#8FD4C1',
+        'dark-on-primary': '#00382D',
+        'dark-primary-container': '#0F5C4D',
+        'dark-on-primary-container': '#8ED2BF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#AD4B00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#FFB4A4',
+        'dark-on-tertiary': '#532116',
+        'dark-tertiary-container': '#7C4134',
+        'dark-on-tertiary-container': '#FFB2A1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#3F4945',
+        'dark-on-surface-variant': '#BFC9C4',
+        'dark-outline': '#89938F',
+        'dark-outline-variant': '#3F4945',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#22695A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Mobile RBAC Header -->
+  <header class="sticky top-0 z-30 bg-light-primary dark:bg-dark-surface-container-low text-light-on-primary dark:text-dark-on-surface border-b border-light-primary-container dark:border-dark-outline-variant px-3 py-2.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="../mobile-admin-dashboard/MobileAdminDashboard.html" aria-label="Back to Super Admin" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 hover:bg-light-on-primary/10">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+      <div class="min-w-0">
+        <span class="font-headline text-title-md block leading-tight truncate">RBAC &amp; 59 Roles</span>
+        <span class="font-label text-[10px] opacity-80 block truncate">Access Control · Zero-Trust</span>
+      </div>
+    </div>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-8 h-8 rounded-full border border-light-on-primary/30 dark:border-dark-outline-variant flex items-center justify-center shrink-0">
+      <span class="material-symbols-outlined text-[16px]">contrast</span>
+    </button>
+  </header>
+
+  <main class="px-3 py-3 flex flex-col gap-3">
+
+    <!-- 2x2 RBAC KPI Grid -->
+    <section class="grid grid-cols-2 gap-2.5">
+      <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Roles</span>
+        <span class="font-mono text-headline-md text-light-primary dark:text-dark-primary tabular-nums">59</span>
+        <span class="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">7 role categories</span>
+      </div>
+      <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Staff</span>
+        <span class="font-mono text-headline-md tabular-nums">48</span>
+        <span class="text-[11px] text-light-primary dark:text-dark-primary">100% 2FA enforced</span>
+      </div>
+      <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Vendor Roles</span>
+        <span class="font-mono text-headline-md tabular-nums">10</span>
+        <span class="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Shop-scoped ACL</span>
+      </div>
+      <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Policy Alerts</span>
+        <span class="font-mono text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums">2</span>
+        <span class="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Idle session flags</span>
+      </div>
+    </section>
+
+    <!-- 7 Scrollable Role Category Tabs -->
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="tablist" aria-label="Role categories">
+      <button type="button" data-cat="admin" class="cat-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-[11px]">Main Admin (10)</button>
+      <button type="button" data-cat="vendor" class="cat-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px]">Vendor (10)</button>
+      <button type="button" data-cat="buyer" class="cat-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px]">Buyer (7)</button>
+      <button type="button" data-cat="logistics" class="cat-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px]">Logistics (8)</button>
+      <button type="button" data-cat="finance" class="cat-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px]">Finance (8)</button>
+      <button type="button" data-cat="support" class="cat-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px]">Support (8)</button>
+      <button type="button" data-cat="marketing" class="cat-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px]">Marketing (8)</button>
+    </div>
+
+    <!-- Role Selector & 14 Granular Permissions -->
+    <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col gap-2.5">
+      <div class="flex flex-col gap-1">
+        <label for="role-select" class="font-label text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Role Policy</label>
+        <select id="role-select" class="w-full rounded border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container text-body-sm font-title">
+          <option>Super Admin (Full Root)</option>
+          <option>Finance Admin (Escrow &amp; Payouts)</option>
+          <option>Product Moderator (Catalog KYC)</option>
+          <option>Operations Manager (Daily Ops)</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-[12px]" id="perm-grid">
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>Escrow Release</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>Dispute Refund</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>Vendor KYC</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>Product Approve</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>Order Override</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>RBAC Edit</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>Banner &amp; CMS</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>Flash Campaigns</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>B2B RFQ Audit</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>Live Room Mod</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>Logistics SLA</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>Tax &amp; Ledger</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>SEO Schema</span></label>
+        <label class="flex items-center gap-2"><input type="checkbox" checked class="perm-cb rounded text-light-primary focus:ring-light-primary"><span>Audit Logs</span></label>
+      </div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" id="grant-all" class="px-2.5 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px]">Grant All</button>
+        <button type="button" id="revoke-all" class="px-2.5 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px]">Revoke All</button>
+        <button type="button" id="save-policy" class="flex-1 py-1.5 px-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-[12px]">Save Policy</button>
+      </div>
+      <p id="policy-saved" hidden class="font-mono text-[11px] text-light-primary dark:text-dark-primary">Policy updated &amp; signed to audit log.</p>
+    </section>
+
+    <!-- Active Staff List -->
+    <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col gap-2.5">
+      <h2 class="font-headline text-title-md">Active Staff (3)</h2>
+
+      <div class="p-2.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span class="font-title text-body-sm block truncate">Ayesha R. · Finance Admin</span>
+          <span class="staff-state font-mono text-[11px] text-light-primary dark:text-dark-primary">Active · 2FA Hardware Key</span>
+        </div>
+        <button type="button" class="toggle-staff-btn px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px] shrink-0">Suspend</button>
+      </div>
+
+      <div class="p-2.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span class="font-title text-body-sm block truncate">Bilal K. · Product Moderator</span>
+          <span class="staff-state font-mono text-[11px] text-light-primary dark:text-dark-primary">Active · 184 SKUs today</span>
+        </div>
+        <button type="button" class="toggle-staff-btn px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px] shrink-0">Suspend</button>
+      </div>
+
+      <div class="p-2.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span class="font-title text-body-sm block truncate">Hina S. · Escrow Lead</span>
+          <span class="staff-state font-mono text-[11px] text-light-secondary dark:text-dark-secondary">Suspended · Idle 14d</span>
+        </div>
+        <button type="button" class="toggle-staff-btn px-2.5 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-[11px] shrink-0">Activate</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Admin Mobile Nav -->
+  <nav aria-label="Admin navigation" class="fixed bottom-0 left-0 right-0 z-40 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-2 py-2 flex items-center justify-around">
+    <a href="../mobile-admin-dashboard/MobileAdminDashboard.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 whitespace-nowrap">
+      <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+      <span class="font-label text-[11px]">Control</span>
+    </a>
+    <a href="../mobile-admin-rbac/MobileAdminRbac.html" class="flex flex-col items-center gap-0.5 text-light-primary dark:text-dark-primary shrink-0 whitespace-nowrap">
+      <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+      <span class="font-label text-[11px]">RBAC</span>
+    </a>
+    <a href="../mobile-admin-escrow/MobileAdminEscrow.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 whitespace-nowrap">
+      <span class="material-symbols-outlined text-[20px]">gavel</span>
+      <span class="font-label text-[11px]">Escrow</span>
+    </a>
+    <a href="../mobile-logistics-portal/MobileLogisticsOps.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 whitespace-nowrap">
+      <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+      <span class="font-label text-[11px]">Logistics</span>
+    </a>
+    <a href="../mobile-seo-analytics/MobileSeoAudit.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 whitespace-nowrap">
+      <span class="material-symbols-outlined text-[20px]">query_stats</span>
+      <span class="font-label text-[11px]">SEO</span>
+    </a>
+  </nav>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    const roleOptions = {
+      admin: ['Super Admin (Full Root)', 'Finance Admin (Escrow & Payouts)', 'Product Moderator (Catalog KYC)', 'Operations Manager (Daily Ops)'],
+      vendor: ['Seller / Vendor (Full Shop)', 'Seller Manager', 'Inventory Manager', 'Seller Accountant'],
+      buyer: ['Registered Buyer', 'VIP Prime Member', 'B2B Corporate Buyer'],
+      logistics: ['Warehouse Manager', 'Shipping Manager', 'Hub Supervisor', 'Delivery Rider'],
+      finance: ['Treasury Lead', 'Tax & GST Auditor', 'Payout Reconciliation'],
+      support: ['Dispute Mediator', 'Live Chat Agent', 'Returns QC Lead'],
+      marketing: ['Campaign Manager', 'Affiliate Lead', 'SEO Strategist']
+    };
+
+    const roleSelect = document.getElementById('role-select');
+    document.querySelectorAll('.cat-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.cat-tab').forEach(t => {
+          t.className = 'cat-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px]';
+        });
+        tab.className = 'cat-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-[11px]';
+        const list = roleOptions[tab.dataset.cat] || [];
+        roleSelect.innerHTML = list.map(r => `<option>${r}</option>`).join('');
+      });
+    });
+
+    document.getElementById('grant-all')?.addEventListener('click', () => {
+      document.querySelectorAll('.perm-cb').forEach(cb => cb.checked = true);
+    });
+    document.getElementById('revoke-all')?.addEventListener('click', () => {
+      document.querySelectorAll('.perm-cb').forEach(cb => cb.checked = false);
+    });
+    document.getElementById('save-policy')?.addEventListener('click', () => {
+      document.getElementById('policy-saved').hidden = false;
+    });
+
+    document.querySelectorAll('.toggle-staff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.parentElement;
+        const state = row.querySelector('.staff-state');
+        if (btn.textContent.trim() === 'Suspend') {
+          btn.textContent = 'Activate';
+          btn.className = 'toggle-staff-btn px-2.5 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-[11px] shrink-0';
+          state.textContent = 'Suspended · Access Revoked';
+          state.className = 'staff-state font-mono text-[11px] text-light-secondary dark:text-dark-secondary';
+        } else {
+          btn.textContent = 'Suspend';
+          btn.className = 'toggle-staff-btn px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px] shrink-0';
+          state.textContent = 'Active · 2FA Hardware Key';
+          state.className = 'staff-state font-mono text-[11px] text-light-primary dark:text-dark-primary';
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

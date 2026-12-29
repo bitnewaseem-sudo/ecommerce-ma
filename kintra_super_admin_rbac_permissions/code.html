@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin RBAC &amp; Permissions Matrix — Kintra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004337',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C4D',
+        'light-on-primary-container': '#8ED2BF',
+        'light-secondary': '#9E4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF8843',
+        'light-on-secondary-container': '#692B00',
+        'light-tertiary': '#602B1F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7C4134',
+        'light-on-tertiary-container': '#FFB2A1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DBE5E0',
+        'light-on-surface-variant': '#3F4945',
+        'light-outline': '#6F7975',
+        'light-outline-variant': '#BFC9C4',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#8FD4C1',
+        'dark-primary': '#8FD4C1',
+        'dark-on-primary': '#00382D',
+        'dark-primary-container': '#0F5C4D',
+        'dark-on-primary-container': '#8ED2BF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#AD4B00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#FFB4A4',
+        'dark-on-tertiary': '#532116',
+        'dark-tertiary-container': '#7C4134',
+        'dark-on-tertiary-container': '#FFB2A1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#3F4945',
+        'dark-on-surface-variant': '#BFC9C4',
+        'dark-outline': '#89938F',
+        'dark-outline-variant': '#3F4945',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#22695A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-30 bg-light-primary dark:bg-dark-surface-container-low text-light-on-primary dark:text-dark-on-surface border-b border-light-primary-container dark:border-dark-outline-variant">
+    <div class="max-w-[1400px] mx-auto px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-[24px]">shield_person</span>
+        <div>
+          <span class="font-headline text-headline-md">Kintra Super Admin RBAC &amp; Permissions</span>
+          <span class="block font-body text-body-sm opacity-80">Enterprise Role Control · 7 Role Groups · 14 Granular Permissions</span>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-2 sm:gap-3 font-label text-label-sm">
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-1.5 rounded border border-light-on-primary/30 shrink-0 whitespace-nowrap">Admin Control</a>
+        <a href="../admin-escrow/AdminEscrowDisputes.html" class="px-3 py-1.5 rounded border border-light-on-primary/30 shrink-0 whitespace-nowrap">Escrow &amp; Fraud</a>
+        <a href="../marketplace-home/MarketplaceHome.html" class="px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface shrink-0 whitespace-nowrap">Storefront</a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-9 h-9 rounded border border-light-on-primary/30 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]">dark_mode</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[1400px] mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Master System & Role Control Strip -->
+    <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-wrap items-center justify-between gap-3">
+      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SUPER ADMIN GOVERNANCE:</span>
+      <div class="flex flex-wrap items-center gap-2 font-label text-label-sm">
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0 whitespace-nowrap">Platform Overview</a>
+        <a href="../admin-rbac/AdminRbacPermissions.html" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary shrink-0 whitespace-nowrap">Roles &amp; Permissions (59)</a>
+        <a href="../admin-escrow/AdminEscrowDisputes.html" class="px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary shrink-0 whitespace-nowrap">Escrow &amp; Disputes (7)</a>
+        <a href="../seo-analytics/SeoAuditDashboard.html" class="px-3 py-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0 whitespace-nowrap">SEO &amp; Schema</a>
+        <a href="../vendor-dashboard/VendorDashboard.html" class="px-3 py-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0 whitespace-nowrap">Seller Studio</a>
+      </div>
+    </section>
+
+    <!-- RBAC KPI Summary -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+      <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Enterprise Roles</span>
+        <div class="font-mono text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">59</div>
+        <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Across 7 operational groups</span>
+      </div>
+      <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Granular Permissions</span>
+        <div class="font-mono text-headline-lg tabular-nums">14</div>
+        <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Action-level access flags</span>
+      </div>
+      <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Assigned Staff &amp; Admins</span>
+        <div class="font-mono text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">148</div>
+        <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">100% Super Admin governed</span>
+      </div>
+      <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Override Policy</span>
+        <div class="font-mono text-headline-lg text-light-secondary dark:text-dark-secondary">Strict</div>
+        <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Zero unapproved privilege leaks</span>
+      </div>
+    </section>
+
+    <!-- 7 Role Category Tabs -->
+    <section class="flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-headline text-headline-md">1. Select Role Category</h2>
+        <span id="save-toast" hidden class="px-3 py-1 rounded bg-light-primary/10 text-light-primary dark:text-dark-primary font-label text-label-sm">Permissions policy updated by Super Admin</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-cat="admin" class="cat-tab px-3.5 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0 whitespace-nowrap">1. Main Admin (10)</button>
+        <button type="button" data-cat="seller" class="cat-tab px-3.5 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm shrink-0 whitespace-nowrap">2. Seller / Vendor (10)</button>
+        <button type="button" data-cat="buyer" class="cat-tab px-3.5 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm shrink-0 whitespace-nowrap">3. Buyer / Customer (9)</button>
+        <button type="button" data-cat="delivery" class="cat-tab px-3.5 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm shrink-0 whitespace-nowrap">4. Delivery &amp; Logistics (7)</button>
+        <button type="button" data-cat="finance" class="cat-tab px-3.5 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm shrink-0 whitespace-nowrap">5. Payment &amp; Finance (6)</button>
+        <button type="button" data-cat="marketing" class="cat-tab px-3.5 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm shrink-0 whitespace-nowrap">6. Marketing &amp; Promo (7)</button>
+        <button type="button" data-cat="special" class="cat-tab px-3.5 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm shrink-0 whitespace-nowrap">7. Special &amp; Live Roles (10)</button>
+      </div>
+    </section>
+
+    <!-- Role Selector + 14-Permission Matrix Workbench -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left: Roles List in Selected Category -->
+      <aside class="lg:col-span-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+        <div class="p-4 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+          <h3 id="cat-heading" class="font-headline text-title-md">Main Admin Roles (10)</h3>
+          <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Click role to edit</span>
+        </div>
+        <div id="roles-list" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></div>
+      </aside>
+
+      <!-- Right: 14 Granular Permissions Grid -->
+      <div class="lg:col-span-7 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div>
+            <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase tracking-wider">Active Role Policy</span>
+            <h3 id="selected-role-name" class="font-headline text-headline-md mt-0.5">Super Admin</h3>
+            <p id="selected-role-desc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">Complete platform control across all modules, users, escrow, and permissions.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="grant-all-btn" class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm shrink-0 whitespace-nowrap">Grant All</button>
+            <button type="button" id="revoke-all-btn" class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm shrink-0 whitespace-nowrap">Revoke All</button>
+          </div>
+        </div>
+
+        <div id="permissions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div class="pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Only permissions enabled here are accessible to assigned accounts.
+          </span>
+          <button type="button" id="save-policy-btn" class="px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shrink-0 whitespace-nowrap">Save Role Permissions</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Complete 7-Category Directory Overview -->
+    <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-headline text-headline-md">Active Staff &amp; Role Assignments</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Super Admin can suspend, activate, or adjust scoped permissions in real time</p>
+        </div>
+        <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">Audit Log: Live</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <th class="py-2.5 pr-4">User / Staff</th>
+              <th class="py-2.5 pr-4">Assigned Role</th>
+              <th class="py-2.5 pr-4">Department</th>
+              <th class="py-2.5 pr-4">Granted Permissions</th>
+              <th class="py-2.5 pr-4">Status</th>
+              <th class="py-2.5 text-right">Super Admin Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant text-body-sm">
+            <tr>
+              <td class="py-3 pr-4 font-title">Bilal Ahmed</td>
+              <td class="py-3 pr-4 font-label text-light-primary dark:text-dark-primary">Super Admin</td>
+              <td class="py-3 pr-4">1. Main Admin</td>
+              <td class="py-3 pr-4 font-mono">14 / 14 (Full Control)</td>
+              <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded bg-light-primary/10 text-light-primary dark:text-dark-primary font-label text-label-sm">Active</span></td>
+              <td class="py-3 text-right font-label text-label-sm text-light-on-surface-variant">Protected</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-title">Ayesha Tariq</td>
+              <td class="py-3 pr-4 font-label">Finance Admin</td>
+              <td class="py-3 pr-4">1. Main Admin</td>
+              <td class="py-3 pr-4 font-mono">View, Approve, Export, Manage Payments, View Reports</td>
+              <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded bg-light-primary/10 text-light-primary dark:text-dark-primary font-label text-label-sm">Active</span></td>
+              <td class="py-3 text-right"><button type="button" class="toggle-status-btn px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Suspend</button></td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-title">Saad Malik (Aura Acoustic)</td>
+              <td class="py-3 pr-4 font-label">Seller / Vendor</td>
+              <td class="py-3 pr-4">2. Seller / Vendor</td>
+              <td class="py-3 pr-4 font-mono">View, Add, Edit, Export, View Reports</td>
+              <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded bg-light-primary/10 text-light-primary dark:text-dark-primary font-label text-label-sm">Active</span></td>
+              <td class="py-3 text-right"><button type="button" class="toggle-status-btn px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Suspend</button></td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-title">Hamza Raza</td>
+              <td class="py-3 pr-4 font-label">Fraud Analyst</td>
+              <td class="py-3 pr-4">5. Payment &amp; Finance</td>
+              <td class="py-3 pr-4 font-mono">View, Suspend, Reject, View Reports</td>
+              <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded bg-light-primary/10 text-light-primary dark:text-dark-primary font-label text-label-sm">Active</span></td>
+              <td class="py-3 text-right"><button type="button" class="toggle-status-btn px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Suspend</button></td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-title">Zara Khan</td>
+              <td class="py-3 pr-4 font-label">Live Shopping Host</td>
+              <td class="py-3 pr-4">7. Special &amp; Live Roles</td>
+              <td class="py-3 pr-4 font-mono">View, Add, Edit (Live Studio &amp; Pinned Deals)</td>
+              <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded bg-light-primary/10 text-light-primary dark:text-dark-primary font-label text-label-sm">Active</span></td>
+              <td class="py-3 text-right"><button type="button" class="toggle-status-btn px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Suspend</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) themeBtn.addEventListener('click', function () { document.documentElement.classList.toggle('dark'); });
+
+      var ALL_PERMS = [
+        'View', 'Add', 'Edit', 'Delete',
+        'Approve', 'Reject', 'Suspend', 'Activate',
+        'Export', 'Import', 'Manage Payments', 'Manage Commission',
+        'Manage Users', 'View Reports'
+      ];
+
+      var ROLE_DATA = {
+        admin: {
+          title: '1. Main Admin Roles (10)',
+          roles: [
+            { name: 'Super Admin', desc: 'Complete platform control', perms: ALL_PERMS.slice() },
+            { name: 'Admin', desc: 'Overall management', perms: ['View', 'Add', 'Edit', 'Approve', 'Reject', 'Suspend', 'Activate', 'Export', 'Manage Users', 'View Reports'] },
+            { name: 'Sub Admin', desc: 'Limited admin access', perms: ['View', 'Add', 'Edit', 'Approve', 'View Reports'] },
+            { name: 'Operations Manager', desc: 'Daily operations', perms: ['View', 'Edit', 'Approve', 'Reject', 'Export', 'View Reports'] },
+            { name: 'Finance Admin', desc: 'Payments, revenue, expenses', perms: ['View', 'Approve', 'Reject', 'Export', 'Manage Payments', 'Manage Commission', 'View Reports'] },
+            { name: 'Support Admin', desc: 'Customer complaints', perms: ['View', 'Edit', 'Approve', 'Reject', 'View Reports'] },
+            { name: 'Content Manager', desc: 'Banners, pages, content', perms: ['View', 'Add', 'Edit', 'Delete', 'Import'] },
+            { name: 'Marketing Manager', desc: 'Ads, campaigns, promotions', perms: ['View', 'Add', 'Edit', 'Approve', 'Export', 'View Reports'] },
+            { name: 'Product Moderator', desc: 'Product approval/rejection', perms: ['View', 'Approve', 'Reject', 'Suspend'] },
+            { name: 'Order Manager', desc: 'Orders management', perms: ['View', 'Edit', 'Approve', 'Export', 'View Reports'] }
+          ]
+        },
+        seller: {
+          title: '2. Seller / Vendor Roles (10)',
+          roles: [
+            { name: 'Seller / Vendor', desc: 'Complete shop management', perms: ['View', 'Add', 'Edit', 'Delete', 'Export', 'Import', 'View Reports'] },
+            { name: 'Seller Manager', desc: 'Seller shop operations', perms: ['View', 'Add', 'Edit', 'Approve', 'View Reports'] },
+            { name: 'Product Manager', desc: 'Product listing and editing', perms: ['View', 'Add', 'Edit', 'Delete', 'Import', 'Export'] },
+            { name: 'Inventory Manager', desc: 'Stock management', perms: ['View', 'Add', 'Edit', 'Import', 'Export'] },
+            { name: 'Order Manager', desc: 'Seller orders', perms: ['View', 'Edit', 'Approve', 'Export'] },
+            { name: 'Seller Accountant', desc: 'Sales, commission, payments', perms: ['View', 'Export', 'View Reports'] },
+            { name: 'Warehouse Manager', desc: 'Warehouse and stock', perms: ['View', 'Add', 'Edit', 'Export'] },
+            { name: 'Shipping Manager', desc: 'Dispatch and delivery', perms: ['View', 'Edit', 'Export'] },
+            { name: 'Customer Support Agent', desc: 'Buyer queries', perms: ['View', 'Edit'] },
+            { name: 'Seller Staff', desc: 'Permission-based access', perms: ['View', 'Add'] }
+          ]
+        },
+        buyer: {
+          title: '3. Buyer / Customer Roles (9)',
+          roles: [
+            { name: 'Guest User', desc: 'Browse products', perms: ['View'] },
+            { name: 'Registered Buyer', desc: 'Shopping and ordering', perms: ['View', 'Add', 'Edit'] },
+            { name: 'Premium Buyer', desc: 'Exclusive discounts', perms: ['View', 'Add', 'Edit'] },
+            { name: 'VIP Buyer', desc: 'Special offers and benefits', perms: ['View', 'Add', 'Edit', 'Export'] },
+            { name: 'Wholesale Buyer', desc: 'Bulk purchasing & RFQ', perms: ['View', 'Add', 'Edit', 'Import', 'Export'] },
+            { name: 'Business Buyer', desc: 'Business orders & invoices', perms: ['View', 'Add', 'Edit', 'Export', 'View Reports'] },
+            { name: 'Affiliate User', desc: 'Referral commission', perms: ['View', 'Export', 'View Reports'] },
+            { name: 'Influencer', desc: 'Product promotion & Reels', perms: ['View', 'Add', 'Edit', 'View Reports'] },
+            { name: 'Reseller', desc: 'Products resell karna', perms: ['View', 'Add', 'Edit', 'Export', 'View Reports'] }
+          ]
+        },
+        delivery: {
+          title: '4. Delivery & Logistics Roles (7)',
+          roles: [
+            { name: 'Delivery Admin', desc: 'Complete delivery control', perms: ['View', 'Add', 'Edit', 'Approve', 'Reject', 'Suspend', 'Activate', 'Export', 'Manage Users', 'View Reports'] },
+            { name: 'Delivery Manager', desc: 'Delivery operations', perms: ['View', 'Add', 'Edit', 'Approve', 'Export', 'View Reports'] },
+            { name: 'Delivery Rider', desc: 'Parcel delivery', perms: ['View', 'Edit'] },
+            { name: 'Pickup Agent', desc: 'Seller se parcel pickup', perms: ['View', 'Edit'] },
+            { name: 'Warehouse Staff', desc: 'Parcel handling', perms: ['View', 'Edit', 'Import'] },
+            { name: 'Logistics Partner', desc: 'Shipping management', perms: ['View', 'Edit', 'Export', 'View Reports'] },
+            { name: 'Return Pickup Agent', desc: 'Returned parcels', perms: ['View', 'Edit', 'Approve'] }
+          ]
+        },
+        finance: {
+          title: '5. Payment & Finance Roles (6)',
+          roles: [
+            { name: 'Payment Admin', desc: 'Payment gateways', perms: ['View', 'Add', 'Edit', 'Approve', 'Suspend', 'Manage Payments', 'View Reports'] },
+            { name: 'Payout Manager', desc: 'Seller withdrawals', perms: ['View', 'Approve', 'Reject', 'Export', 'Manage Payments', 'View Reports'] },
+            { name: 'Commission Manager', desc: 'Platform commission', perms: ['View', 'Edit', 'Manage Commission', 'Export', 'View Reports'] },
+            { name: 'Refund Manager', desc: 'Refund processing', perms: ['View', 'Approve', 'Reject', 'Manage Payments', 'View Reports'] },
+            { name: 'Accounts Manager', desc: 'Financial reports', perms: ['View', 'Export', 'View Reports'] },
+            { name: 'Fraud Analyst', desc: 'Suspicious transactions', perms: ['View', 'Reject', 'Suspend', 'Export', 'View Reports'] }
+          ]
+        },
+        marketing: {
+          title: '6. Marketing & Promotion Roles (7)',
+          roles: [
+            { name: 'Marketing Admin', desc: 'Marketing control', perms: ['View', 'Add', 'Edit', 'Delete', 'Approve', 'Reject', 'Export', 'View Reports'] },
+            { name: 'Affiliate Manager', desc: 'Affiliate program', perms: ['View', 'Add', 'Edit', 'Approve', 'Manage Commission', 'View Reports'] },
+            { name: 'Coupon Manager', desc: 'Coupons and discounts', perms: ['View', 'Add', 'Edit', 'Delete', 'Activate', 'Suspend'] },
+            { name: 'Campaign Manager', desc: 'Sales campaigns', perms: ['View', 'Add', 'Edit', 'Activate', 'View Reports'] },
+            { name: 'Advertisement Manager', desc: 'Sponsored ads', perms: ['View', 'Add', 'Edit', 'Approve', 'Reject', 'View Reports'] },
+            { name: 'SEO Manager', desc: 'Search optimization', perms: ['View', 'Edit', 'Export', 'Import', 'View Reports'] },
+            { name: 'Social Media Manager', desc: 'Social promotions', perms: ['View', 'Add', 'Edit', 'View Reports'] }
+          ]
+        },
+        special: {
+          title: '7. Additional Special Roles (10)',
+          roles: [
+            { name: 'Live Shopping Host', desc: 'Live product selling', perms: ['View', 'Add', 'Edit'] },
+            { name: 'Live Moderator', desc: 'Live session moderation', perms: ['View', 'Suspend', 'Reject'] },
+            { name: 'Video Creator', desc: 'Product videos & Reels', perms: ['View', 'Add', 'Edit'] },
+            { name: 'Influencer Manager', desc: 'Influencer campaigns', perms: ['View', 'Add', 'Edit', 'Approve', 'View Reports'] },
+            { name: 'Review Moderator', desc: 'Reviews approval', perms: ['View', 'Approve', 'Reject', 'Delete'] },
+            { name: 'Chat Moderator', desc: 'Chat monitoring', perms: ['View', 'Suspend', 'Delete'] },
+            { name: 'Dispute Manager', desc: 'Buyer-seller disputes', perms: ['View', 'Approve', 'Reject', 'Manage Payments', 'View Reports'] },
+            { name: 'Returns Manager', desc: 'Return requests', perms: ['View', 'Approve', 'Reject', 'View Reports'] },
+            { name: 'Compliance Manager', desc: 'Policy enforcement', perms: ['View', 'Suspend', 'Activate', 'Export', 'View Reports'] },
+            { name: 'API Manager', desc: 'API integrations', perms: ['View', 'Add', 'Edit', 'Suspend', 'Activate'] }
+          ]
+        }
+      };
+
+      var currentCat = 'admin';
+      var currentRoleIdx = 0;
+
+      var rolesListEl = document.getElementById('roles-list');
+      var catHeadingEl = document.getElementById('cat-heading');
+      var roleNameEl = document.getElementById('selected-role-name');
+      var roleDescEl = document.getElementById('selected-role-desc');
+      var permsGridEl = document.getElementById('permissions-grid');
+
+      function renderPermissions() {
+        var role = ROLE_DATA[currentCat].roles[currentRoleIdx];
+        roleNameEl.textContent = role.name;
+        roleDescEl.textContent = role.desc;
+        permsGridEl.innerHTML = '';
+        ALL_PERMS.forEach(function (perm) {
+          var checked = role.perms.indexOf(perm) !== -1;
+          var label = document.createElement('label');
+          label.className = 'p-3 rounded border ' + (checked ? 'border-light-primary bg-light-primary/5 dark:bg-dark-surface-container' : 'border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container') + ' flex items-center justify-between gap-2 cursor-pointer';
+          label.innerHTML = '<span class="font-label text-label-sm">' + perm + '</span><input type="checkbox" class="perm-checkbox rounded text-light-primary" ' + (checked ? 'checked' : '') + ' data-perm="' + perm + '">';
+          label.querySelector('input').addEventListener('change', function (e) {
+            if (e.target.checked) {
+              if (role.perms.indexOf(perm) === -1) role.perms.push(perm);
+            } else {
+              role.perms = role.perms.filter(function (p) { return p !== perm; });
+            }
+            renderRoles();
+            renderPermissions();
+          });
+          permsGridEl.appendChild(label);
+        });
+      }
+
+      function renderRoles() {
+        var group = ROLE_DATA[currentCat];
+        catHeadingEl.textContent = group.title;
+        rolesListEl.innerHTML = '';
+        group.roles.forEach(function (role, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          var active = idx === currentRoleIdx;
+          btn.className = 'w-full text-left px-4 py-3 flex items-center justify-between gap-3 ' + (active ? 'bg-light-primary/10 dark:bg-dark-surface-container border-l-4 border-light-primary' : 'hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container');
+          btn.innerHTML = '<div class="min-w-0"><div class="font-title text-body-md truncate">' + role.name + '</div><div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">' + role.desc + '</div></div><span class="px-2 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-[11px] tabular-nums shrink-0">' + role.perms.length + '/14</span>';
+          btn.addEventListener('click', function () {
+            currentRoleIdx = idx;
+            renderRoles();
+            renderPermissions();
+          });
+          rolesListEl.appendChild(btn);
+        });
+      }
+
+      document.querySelectorAll('.cat-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          currentCat = tab.getAttribute('data-cat');
+          currentRoleIdx = 0;
+          document.querySelectorAll('.cat-tab').forEach(function (t) {
+            t.className = 'cat-tab px-3.5 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm shrink-0 whitespace-nowrap';
+          });
+          tab.className = 'cat-tab px-3.5 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0 whitespace-nowrap';
+          renderRoles();
+          renderPermissions();
+        });
+      });
+
+      document.getElementById('grant-all-btn').addEventListener('click', function () {
+        ROLE_DATA[currentCat].roles[currentRoleIdx].perms = ALL_PERMS.slice();
+        renderRoles();
+        renderPermissions();
+      });
+
+      document.getElementById('revoke-all-btn').addEventListener('click', function () {
+        ROLE_DATA[currentCat].roles[currentRoleIdx].perms = [];
+        renderRoles();
+        renderPermissions();
+      });
+
+      var toast = document.getElementById('save-toast');
+      document.getElementById('save-policy-btn').addEventListener('click', function () {
+        toast.removeAttribute('hidden');
+        setTimeout(function () { toast.setAttribute('hidden', ''); }, 2200);
+      });
+
+      document.querySelectorAll('.toggle-status-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          var badge = row.querySelector('td:nth-child(5) span');
+          if (btn.textContent === 'Suspend') {
+            btn.textContent = 'Activate';
+            badge.textContent = 'Suspended';
+            badge.className = 'px-2 py-0.5 rounded bg-light-secondary/15 text-light-secondary dark:text-dark-secondary font-label text-label-sm';
+          } else {
+            btn.textContent = 'Suspend';
+            badge.textContent = 'Active';
+            badge.className = 'px-2 py-0.5 rounded bg-light-primary/10 text-light-primary dark:text-dark-primary font-label text-label-sm';
+          }
+        });
+      });
+
+      renderRoles();
+      renderPermissions();
+    })();
+  </script>
+
+
+</body></html>

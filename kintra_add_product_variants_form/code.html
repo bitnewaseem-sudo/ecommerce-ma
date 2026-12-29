@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Product &amp; Dynamic Attributes Form — Kintra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004337',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C4D',
+        'light-on-primary-container': '#8ED2BF',
+        'light-secondary': '#9E4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF8843',
+        'light-on-secondary-container': '#692B00',
+        'light-tertiary': '#602B1F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7C4134',
+        'light-on-tertiary-container': '#FFB2A1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DBE5E0',
+        'light-on-surface-variant': '#3F4945',
+        'light-outline': '#6F7975',
+        'light-outline-variant': '#BFC9C4',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#8FD4C1',
+        'dark-primary': '#8FD4C1',
+        'dark-on-primary': '#00382D',
+        'dark-primary-container': '#0F5C4D',
+        'dark-on-primary-container': '#8ED2BF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#AD4B00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#FFB4A4',
+        'dark-on-tertiary': '#532116',
+        'dark-tertiary-container': '#7C4134',
+        'dark-on-tertiary-container': '#FFB2A1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#3F4945',
+        'dark-on-surface-variant': '#BFC9C4',
+        'dark-outline': '#89938F',
+        'dark-outline-variant': '#3F4945',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#22695A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes sweepRing { from { stroke-dashoffset: 251; } }
+    .ring-anim { transform-box: fill-box; transform-origin: center; animation: sweepRing 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1400px] mx-auto px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="../vendor-dashboard/VendorDashboard.html" class="font-headline text-headline-md">← Seller Studio</a>
+        <span class="px-2.5 py-0.5 rounded bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-mono text-label-sm">Draft Auto-Saved</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Amazon + Alibaba Hybrid Catalog Editor</span>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1400px] mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+    <div>
+      <h1 class="font-display text-headline-lg">Enterprise Product Listing, Variants &amp; Wholesale MOQ</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Configure retail SKUs, Amazon-style variant matrices, and Alibaba-style tiered bulk pricing in one workbench.</p>
+    </div>
+
+    <form class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start" onsubmit="event.preventDefault(); document.getElementById(&#39;publish-toast&#39;).hidden = false;">
+      <!-- Left 8 Cols -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <!-- 1. Core Details & Category Attributes -->
+        <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md">1. Product Identity &amp; Category Attributes</h2>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm">Product Title (SEO Optimized) *</span>
+            <input type="text" required value="Aura Studio ANC Wireless Over-Ear Headphones (40h Battery, Spatial Audio)" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Category (Drives Schema)</span>
+              <select id="prod-cat-select" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-md">
+                <option value="electronics">Electronics &amp; Audio</option>
+                <option value="fashion">Fashion &amp; Apparel</option>
+                <option value="furniture">Home &amp; Furniture</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">UPC / EAN / GTIN</span>
+              <input type="text" value="880942100402" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-mono text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Condition</span>
+              <select class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-md">
+                <option>Brand New (Sealed)</option>
+                <option>Certified Refurbished</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Dynamic Category Attributes -->
+          <div id="attr-electronics" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Brand</span><input type="text" value="Aura Acoustic" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Warranty</span><input type="text" value="2 Years Official" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Connectivity</span><input type="text" value="Bluetooth 5.4 + USB-C" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-sm"></label>
+          </div>
+          <div id="attr-fashion" hidden class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Fabric / Material</span><input type="text" placeholder="100% Merino Wool" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Fit Type</span><input type="text" placeholder="Tailored Regular" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Care Instructions</span><input type="text" placeholder="Dry Clean Only" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-sm"></label>
+          </div>
+          <div id="attr-furniture" hidden class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Dimensions (cm)</span><input type="text" placeholder="45 x 30 x 30" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Weight (kg)</span><input type="text" placeholder="4.2 kg" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Assembly Required</span><input type="text" placeholder="No (Ready to Use)" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-sm"></label>
+          </div>
+        </section>
+
+        <!-- 2. Amazon-Style Variant Matrix Table -->
+        <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md">2. Variant SKU Matrix (Color / Edition)</h2>
+            <button type="button" id="add-variant-btn" class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">+ Add Variant Row</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <tr>
+                  <th class="p-2.5">Variant</th>
+                  <th class="p-2.5">SKU Code</th>
+                  <th class="p-2.5">Retail ($)</th>
+                  <th class="p-2.5">Stock Qty</th>
+                </tr>
+              </thead>
+              <tbody id="variant-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-mono text-body-sm">
+                <tr>
+                  <td class="p-2.5 font-body">Matte Obsidian</td>
+                  <td class="p-2.5"><input type="text" value="AURA-ANC-OBS" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-2 py-1"></td>
+                  <td class="p-2.5"><input type="number" value="149.00" class="w-24 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-2 py-1"></td>
+                  <td class="p-2.5"><input type="number" value="42" class="w-20 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-2 py-1"></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-body">Warm Titanium</td>
+                  <td class="p-2.5"><input type="text" value="AURA-ANC-TIT" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-2 py-1"></td>
+                  <td class="p-2.5"><input type="number" value="159.00" class="w-24 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-2 py-1"></td>
+                  <td class="p-2.5"><input type="number" value="18" class="w-20 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-2 py-1"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. Alibaba-Style B2B Wholesale Tiered Pricing -->
+        <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md">3. Alibaba-Style Wholesale Tiered Pricing (MOQ)</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Automatically unlocks B2B bulk quotes on your storefront</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-light-secondary/15 text-light-secondary dark:text-dark-secondary font-mono text-label-sm">B2B Enabled</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+              <span class="font-label text-label-sm">Tier 1 (10 – 49 units)</span>
+              <input type="number" value="115.00" class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-3 py-1.5 font-mono text-body-md">
+              <span class="font-mono text-body-sm text-light-primary dark:text-dark-primary">22.8% Bulk Discount</span>
+            </div>
+            <div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+              <span class="font-label text-label-sm">Tier 2 (50 – 199 units)</span>
+              <input type="number" value="102.00" class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-3 py-1.5 font-mono text-body-md">
+              <span class="font-mono text-body-sm text-light-primary dark:text-dark-primary">31.5% Bulk Discount</span>
+            </div>
+            <div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+              <span class="font-label text-label-sm">Tier 3 (200+ OEM/ODM)</span>
+              <input type="number" value="89.00" class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-3 py-1.5 font-mono text-body-md">
+              <span class="font-mono text-body-sm text-light-primary dark:text-dark-primary">40.2% Bulk Discount</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right 4 Cols: Listing Quality & SEO Meter -->
+      <aside class="lg:col-span-4 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-4 sticky top-20">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md">Listing Quality Score</h2>
+          <span class="font-mono text-label-lg text-light-primary dark:text-dark-primary">92 / 100</span>
+        </div>
+        <div class="flex items-center justify-center py-2">
+          <div class="relative w-32 h-32 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="10" class="text-light-surface-container-high dark:text-dark-surface-container-high"></circle>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="10" stroke-dasharray="231 251" stroke-linecap="round" class="text-light-primary dark:text-dark-primary ring-anim"></circle>
+            </svg>
+            <span class="absolute font-mono text-headline-md text-light-primary dark:text-dark-primary tabular-nums">92%</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 font-body text-body-sm border-t border-light-outline-variant dark:border-dark-outline-variant pt-3">
+          <div class="flex justify-between"><span>Est. Net Payout / Unit</span><span class="font-mono font-semibold text-light-primary dark:text-dark-primary">$137.08</span></div>
+          <div class="flex justify-between"><span>Kintra Commission (8%)</span><span class="font-mono">-$11.92</span></div>
+          <div class="flex justify-between"><span>Live &amp; Reels Tagging</span><span class="font-mono text-light-primary dark:text-dark-primary">Enabled</span></div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Publish Product to Catalog</button>
+        <div id="publish-toast" hidden class="p-3 rounded bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-body text-body-sm">
+          Product queued for instant catalog &amp; JSON-LD schema indexing!
+        </div>
+      </aside>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+    const sel = document.getElementById('prod-cat-select');
+    sel.addEventListener('change', () => {
+      ['electronics', 'fashion', 'furniture'].forEach(k => {
+        document.getElementById('attr-' + k).hidden = sel.value !== k;
+      });
+    });
+    document.getElementById('add-variant-btn').addEventListener('click', () => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td class="p-2.5 font-body"><input type="text" placeholder="Sage Green" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-2 py-1"></td>' +
+        '<td class="p-2.5"><input type="text" value="AURA-ANC-NEW" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-2 py-1"></td>' +
+        '<td class="p-2.5"><input type="number" value="149.00" class="w-24 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-2 py-1"></td>' +
+        '<td class="p-2.5"><input type="number" value="25" class="w-20 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-2 py-1"></td>';
+      document.getElementById('variant-tbody').appendChild(tr);
+    });
+  </script>
+
+
+</body></html>
